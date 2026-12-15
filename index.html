@@ -1686,6 +1686,7 @@
       };
       document.getElementById("shareNote").textContent = notes[mode] || notes.viewer;
       document.getElementById("shareLink").value = SHARE_URL;
+      document.querySelector(".share-hint").hidden = !(window.claude && claude.use);
       const panel = document.getElementById("sharePanel");
       panel.hidden = false;
       panel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2543,7 +2544,8 @@
         renderProfile(profile);
 
         go("card");
-        publishProfile();
+        if (window.claude && claude.use) publishProfile();
+        else alert("Na-save ang profile sa browser na ito.");
       } catch (error) {
         alert("Hindi na-save ang profile. Maaaring masyadong malaki ang mga larawan.");
       }
@@ -2587,9 +2589,11 @@
     applyHash();
 
     (async function resolveViewer() {
-      let editor = !hasSeed && !profileOnly;
+      // Walang host (hal. GitHub/Vercel/local file): editable ang page, naka-save sa browser lang.
+      const hasHost = !!(window.claude && claude.use);
+      let editor = !profileOnly && (!hasSeed || !hasHost);
 
-      if (!profileOnly && hasSeed && window.claude && claude.use) {
+      if (!profileOnly && hasSeed && hasHost) {
         try {
           const user = await claude.use("user");
           editor = !!(user && await user.canEdit());
