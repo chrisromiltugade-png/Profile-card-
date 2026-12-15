@@ -1203,7 +1203,7 @@
     :root[data-font="playful"] { --font: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive; }
     :root[data-font="bold"] { --font: Impact, "Arial Black", sans-serif; }
 
-    body { font-family: var(--font) !important; color: var(--text); }
+    body { font-family: var(--font), "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important; color: var(--text); }
 
     h1, h2, h3, #cardName, .card-section-title { color: var(--soft2) !important; }
 
@@ -1686,6 +1686,7 @@
       };
       document.getElementById("shareNote").textContent = notes[mode] || notes.viewer;
       document.getElementById("shareLink").value = SHARE_URL;
+      document.querySelector(".share-hint").hidden = !(window.claude && claude.use);
       const panel = document.getElementById("sharePanel");
       panel.hidden = false;
       panel.scrollIntoView({ behavior: "smooth", block: "center" });
