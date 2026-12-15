@@ -1203,7 +1203,7 @@
     :root[data-font="playful"] { --font: "Comic Sans MS", "Chalkboard SE", "Segoe Print", cursive; }
     :root[data-font="bold"] { --font: Impact, "Arial Black", sans-serif; }
 
-    body { font-family: var(--font) !important; color: var(--text); }
+    body { font-family: var(--font), "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important; color: var(--text); }
 
     h1, h2, h3, #cardName, .card-section-title { color: var(--soft2) !important; }
 
@@ -2544,8 +2544,7 @@
         renderProfile(profile);
 
         go("card");
-        if (window.claude && claude.use) publishProfile();
-        else alert("Na-save ang profile sa browser na ito.");
+        publishProfile();
       } catch (error) {
         alert("Hindi na-save ang profile. Maaaring masyadong malaki ang mga larawan.");
       }
@@ -2589,11 +2588,9 @@
     applyHash();
 
     (async function resolveViewer() {
-      // Walang host (hal. GitHub/Vercel/local file): editable ang page, naka-save sa browser lang.
-      const hasHost = !!(window.claude && claude.use);
-      let editor = !profileOnly && (!hasSeed || !hasHost);
+      let editor = !hasSeed && !profileOnly;
 
-      if (!profileOnly && hasSeed && hasHost) {
+      if (!profileOnly && hasSeed && window.claude && claude.use) {
         try {
           const user = await claude.use("user");
           editor = !!(user && await user.canEdit());
